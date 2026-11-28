@@ -3,8 +3,9 @@ import { useTienda } from "../context/TiendaContext";
 import { formatearPesos, precioFinal } from "../utils/tienda";
 export default function DetalleProducto() {
   const { id } = useParams();
-  const { productos, agregarCarrito } = useTienda();
+  const { productos, agregarCarrito, cargandoProductos } = useTienda();
   const p = productos.find((producto) => producto.id === Number(id));
+  if (cargandoProductos) return <main className="container py-5">Cargando producto...</main>;
   if (!p)
     return (
       <main className="container py-5">

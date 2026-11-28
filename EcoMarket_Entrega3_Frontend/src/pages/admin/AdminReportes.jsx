@@ -3,7 +3,7 @@ import { formatearPesos } from "../../utils/tienda";
 export default function AdminReportes() {
   const { pedidos, productos, mensajes, sesion } = useTienda();
   if (sesion.rol !== "Administrador") return <p>Sin permiso.</p>;
-  const exitosos = pedidos.filter((p) => p.estado === "Aprobada");
+  const exitosos = pedidos.filter((p) => ["Aprobada", "En preparacion", "Entregada"].includes(p.estado));
   const total = exitosos.reduce((s, p) => s + p.total, 0);
   const unidades = exitosos.reduce(
     (s, p) => s + p.items.reduce((n, i) => n + i.cantidad, 0),
@@ -35,8 +35,7 @@ export default function AdminReportes() {
         ))}
       </div>
       <p className="text-muted small mt-4">
-        Estas cifras corresponden solo a la informacion almacenada en
-        localStorage.
+        Las ventas y el stock se consultan desde el backend. Los mensajes siguen guardados en este navegador.
       </p>
     </>
   );

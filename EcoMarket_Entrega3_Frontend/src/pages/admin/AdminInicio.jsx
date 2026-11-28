@@ -11,8 +11,7 @@ export default function AdminInicio() {
         <span>ADMINISTRACION</span>
         <h1>Resumen de la tienda</h1>
         <p>
-          Bienvenido, {sesion.nombre}. Revisa los datos guardados en este
-          navegador.
+          Bienvenido, {sesion.nombre}. Revisa la informacion actual de EcoMarket.
         </p>
       </div>
       <div className="row g-3 mb-4">

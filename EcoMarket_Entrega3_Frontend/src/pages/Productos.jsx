@@ -3,8 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import Catalogo from "../components/Catalogo";
 import TituloPagina from "../components/TituloPagina";
 import { useTienda } from "../context/TiendaContext";
+import { precioFinal } from "../utils/tienda";
 export default function Productos({ soloOfertas = false }) {
-  const { productos, categorias, agregarCarrito } = useTienda();
+  const { productos, categorias, agregarCarrito, cargandoProductos, errorApi } = useTienda();
   const [params, setParams] = useSearchParams();
   const [orden, setOrden] = useState("");
   const busqueda = params.get("q") || "";
@@ -18,8 +19,8 @@ export default function Productos({ soloOfertas = false }) {
           .toLowerCase()
           .includes(busqueda.toLowerCase())),
   );
-  if (orden === "precio-menor") filtrados.sort((a, b) => a.precio - b.precio);
-  if (orden === "precio-mayor") filtrados.sort((a, b) => b.precio - a.precio);
+  if (orden === "precio-menor") filtrados.sort((a, b) => precioFinal(a) - precioFinal(b));
+  if (orden === "precio-mayor") filtrados.sort((a, b) => precioFinal(b) - precioFinal(a));
   function cambiarFiltro(nuevaCategoria) {
     const obj = {};
     if (busqueda) obj.q = busqueda;
@@ -81,7 +82,7 @@ export default function Productos({ soloOfertas = false }) {
             </div>
           )}
         </div>
-        <Catalogo productos={filtrados} onAgregar={agregarCarrito} />
+        {cargandoProductos ? <p>Cargando productos...</p> : errorApi && !productos.length ? <div className="alert alert-danger">No se pudo conectar con el catalogo: {errorApi}</div> : <Catalogo productos={filtrados} onAgregar={agregarCarrito} />}
       </main>
     </>
   );

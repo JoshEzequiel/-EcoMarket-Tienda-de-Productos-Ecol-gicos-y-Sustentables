@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useTienda } from "../context/TiendaContext";
 import Catalogo from "../components/Catalogo";
 export default function Inicio() {
-  const { productos, agregarCarrito } = useTienda();
+  const { productos, agregarCarrito, cargandoProductos, errorApi } = useTienda();
   return (
     <>
       <section className="hero">
@@ -70,10 +70,7 @@ export default function Inicio() {
             Ver todos →
           </Link>
         </div>
-        <Catalogo
-          productos={productos.slice(0, 6)}
-          onAgregar={agregarCarrito}
-        />
+        {cargandoProductos ? <p>Cargando productos...</p> : errorApi && !productos.length ? <div className="alert alert-danger">No se pudo conectar con el catalogo: {errorApi}</div> : <Catalogo productos={productos.slice(0, 6)} onAgregar={agregarCarrito} />}
       </section>
       <section className="bloque-cero">
         <div className="container">
